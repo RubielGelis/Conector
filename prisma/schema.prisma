@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ConfiguracionConexion {
+  id                  Int       @id @default(autoincrement())
+  nombre_proceso      String    @unique
+  activo              Boolean   @default(true)
+  
+  // SQL Server
+  db_host             String
+  db_name             String
+  db_user             String
+  db_pass_enc         String
+  sp_consulta         String
+  sp_confirmacion     String
+  
+  // API Externa
+  api_url_base        String
+  api_auth_url        String?
+  api_auth_tipo       String?   @default("BODY_TOKEN") // BODY_TOKEN, BASIC_TOKEN, BASIC, NONE
+  api_tipo            String    // "REST" o "SOAP"
+  api_user            String?
+  api_pass_enc        String?
+  
+  // Estado y Frecuencia
+  frecuencia_minutos  Int       @default(15)
+  token_actual        String?
+  token_expiracion    DateTime?
+  ultima_ejecucion    DateTime?
+
+  transacciones       Transaccion[]
+}
+
+model Transaccion {
+  id             Int                   @id @default(autoincrement())
+  config_id      Int
+  config         ConfiguracionConexion @relation(fields: [config_id], references: [id])
+  req_payload    String
+  res_payload    String?
+  status_code    Int?
+  latencia_ms    Int?
+  fecha          DateTime              @default(now())
+}
+
+model LogAuditoria {
+  id          Int      @id @default(autoincrement())
+  usuario_id  Int?
+  accion      String   // LOGIN, CRUD_PARAM, ERROR_SISTEMA
+  descripcion String
+  metadata    Json?
+  fecha       DateTime @default(now())
+}
+
+model Usuario {
+  id                    Int       @id @default(autoincrement())
+  correo                String    @unique
+  nombre                String
+  password_hash         String
+  activo                Boolean   @default(true)
+  reset_token           String?
+  reset_token_expira    DateTime?
+  fecha_creado          DateTime  @default(now())
+}
