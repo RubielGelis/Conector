@@ -1,0 +1,1 @@
+-- Guardar aquí vistas SQL (PostgreSQL / SQL Server)

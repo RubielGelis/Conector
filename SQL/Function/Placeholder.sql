@@ -1,0 +1,1 @@
+-- Guardar aquí funciones SQL (PostgreSQL / SQL Server)

@@ -12,8 +12,11 @@ model ConfiguracionConexion {
   nombre_proceso      String    @unique
   activo              Boolean   @default(true)
   
-  // SQL Server
+  // Base de Datos Origen (MSSQL o POSTGRES)
+  db_motor            String    @default("MSSQL") // "MSSQL" o "POSTGRES"
   db_host             String
+  db_port             Int?
+  db_schema           String?   @default("public")
   db_name             String
   db_user             String
   db_pass_enc         String
@@ -23,10 +26,12 @@ model ConfiguracionConexion {
   // API Externa
   api_url_base        String
   api_auth_url        String?
-  api_auth_tipo       String?   @default("BODY_TOKEN") // BODY_TOKEN, BASIC_TOKEN, BASIC, NONE
+  api_auth_tipo       String?   @default("BODY_TOKEN") // BODY_TOKEN, BASIC_TOKEN, BASIC, OAUTH2_CLIENT_CREDENTIALS, CUSTOM_HEADERS, NONE
   api_tipo            String    // "REST" o "SOAP"
   api_user            String?
   api_pass_enc        String?
+  api_facturador      String?   // PT_SIESA, FACTURE, GURUSOFT, SATCOM
+  api_extra_headers   Json?     // Headers extra (ej: conniKey, conniToken, X-Api-Key)
   
   // Estado y Frecuencia
   frecuencia_minutos  Int       @default(15)
@@ -66,4 +71,10 @@ model Usuario {
   reset_token           String?
   reset_token_expira    DateTime?
   fecha_creado          DateTime  @default(now())
+}
+
+model Facturador {
+  id      Int     @id @default(autoincrement())
+  nombre  String  @unique
+  activo  Boolean @default(true)
 }

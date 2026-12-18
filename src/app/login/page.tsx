@@ -68,7 +68,7 @@ export default function LoginPage() {
                                 id="correo"
                                 type="email"
                                 required
-                                className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-shadow"
+                                className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-shadow"
                                 placeholder="rubiel1985@msn.com"
                                 value={correo}
                                 onChange={(e) => setCorreo(e.target.value)}
@@ -88,7 +88,7 @@ export default function LoginPage() {
                                 id="password"
                                 type="password"
                                 required
-                                className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-shadow"
+                                className="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-shadow"
                                 placeholder="********"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}

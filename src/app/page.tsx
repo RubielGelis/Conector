@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import ManualCronButton from "@/components/ManualCronButton";
 
 export default async function Home() {
   const transacciones = await prisma.transaccion.findMany({
@@ -18,7 +19,7 @@ export default async function Home() {
         </div>
         <div className="flex gap-4">
           <a href="/configs" className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Gestionar Conexiones</a>
-          <button className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition">Ejecutar Cron Manual</button>
+          <ManualCronButton />
         </div>
       </header>
 

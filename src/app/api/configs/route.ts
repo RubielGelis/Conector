@@ -37,18 +37,23 @@ export async function POST(req: Request) {
             data: {
                 nombre_proceso: data.nombre_proceso,
                 activo: data.activo ?? true,
+                db_motor: (data.db_motor || 'MSSQL').toUpperCase(),
                 db_host: data.db_host,
+                db_port: data.db_port ? parseInt(data.db_port) : null,
+                db_schema: data.db_schema || 'public',
                 db_name: data.db_name,
                 db_user: data.db_user,
                 db_pass_enc: data.db_pass_enc,
                 sp_consulta: data.sp_consulta,
                 sp_confirmacion: data.sp_confirmacion,
                 api_url_base: data.api_url_base,
-                api_auth_url: data.api_auth_url,
+                api_auth_url: data.api_auth_url || null,
                 api_auth_tipo: data.api_auth_tipo || 'BODY_TOKEN',
                 api_tipo: data.api_tipo || 'REST',
-                api_user: data.api_user,
-                api_pass_enc: data.api_pass_enc,
+                api_user: data.api_user || null,
+                api_pass_enc: data.api_pass_enc || null,
+                api_facturador: data.api_facturador || null,
+                api_extra_headers: data.api_extra_headers || null,
                 frecuencia_minutos: parseInt(data.frecuencia_minutos) || 15
             }
         });

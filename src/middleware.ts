@@ -8,13 +8,14 @@ const JWT_SECRET = process.env.ENCRYPTION_KEY || 'default_secret_key_change_me_l
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // Public routes
+    // Public routes (o rutas con su propia autenticación por API Key)
     if (
         pathname.startsWith('/login') ||
         pathname.startsWith('/recuperar') ||
         pathname.startsWith('/reset') ||
         pathname.startsWith('/api/auth/') ||
         pathname.startsWith('/api/cron/process') ||
+        pathname.startsWith('/api/facturacion/enviar') ||
         pathname.includes('.') // static files
     ) {
         return NextResponse.next();

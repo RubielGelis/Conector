@@ -59,10 +59,14 @@ export async function POST(req: Request) {
             { expiresIn: '8h' }
         );
 
+        const isHttps =
+            req.url.startsWith('https://') ||
+            req.headers.get('x-forwarded-proto') === 'https';
+
         const serialized = serialize('conector_auth_token', token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            secure: isHttps,
+            sameSite: 'lax',
             maxAge: 60 * 60 * 8, // 8 hours
             path: '/',
         });
